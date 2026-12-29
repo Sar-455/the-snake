@@ -31,7 +31,10 @@ SNAKE_COLOR = (0, 255, 0)
 # Скорость движения змейки:
 SPEED = 10
 
-# Настройка времени:
+# Инициализация pygame и создание окна:
+pygame.init()
+
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
 
 
@@ -209,10 +212,7 @@ def main():
     apple = Apple()
     snake = Snake()
 
-    pygame.init()
-    # Настройка игрового окна:
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
-
+    
     # Заголовок окна игрового поля:
     pygame.display.set_caption('Змейка')
 
