@@ -212,7 +212,8 @@ def main():
     apple = Apple()
     snake = Snake()
 
-    
+    snake = Snake()
+
     # Заголовок окна игрового поля:
     pygame.display.set_caption('Змейка')
 
