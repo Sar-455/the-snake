@@ -7,7 +7,8 @@ sys.path.append(os.getcwd())
 
 
 def target():
-    import the_snake
+    """Проверка времени импорта модуля the_snake."""
+    import the_snake  # noqa: F401
 
 
 if __name__ == '__main__':
@@ -15,5 +16,5 @@ if __name__ == '__main__':
     start = time.perf_counter()
     process.start()
     process.join(timeout=1)
-    print('alive:', process.is_alive())
-    print('elapsed:', round(time.perf_counter() - start, 3))
+    print('alive:', process.is_alive())  # noqa: T201
+    print('elapsed:', round(time.perf_counter() - start, 3))  # noqa: T201
