@@ -54,14 +54,14 @@ class GameObject:
 
 
 class Snake(GameObject):
-   def __init__(self, body_color=SNAKE_COLOR):
-    """Инициализирует змейку.
+    def __init__(self, body_color=SNAKE_COLOR):
+        """Инициализирует змейку.
 
-    Args:
-        body_color: Цвет змейки.
-    """
-    super().__init__(body_color)
-    self.reset()
+            Args:
+            body_color: Цвет змейки.
+            """
+        super().__init__(body_color)
+        self.reset()
 
     def get_head_position(self):
         """Возвращает координаты головы змейки.
@@ -70,7 +70,7 @@ class Snake(GameObject):
             Координаты (x, y) головы змейки.
         """
         return self.positions[0]
-
+    
     def update_direction(self, new_direction):
         """Обновляет направление движения, если оно не противоречит текущему.
 
@@ -78,12 +78,12 @@ class Snake(GameObject):
         Новое направление сохраняется в буфер next_direction.
 
         Args:
-            new_direction: Новое направление (вектор смещения).
+            new_direction: Новое направление (вектор).
         """
-        direction x, direction y = new_direction
-        cur_direction x, cur_direction y = self.direction
-        # Разворот на 180 градусов запрещён — змейка не врезается в себя задом
-        if (direction x, direction y) != (-cur_direction x, -cur_direction y):
+        direction_x, direction_y = new_direction
+        cur_direction_x, cur_direction_y = self.direction
+        # Разворот на 180 градусов запрещён - змейка не врезается в себя задом
+        if (direction_x, direction_y) != (-cur_direction_x, -cur_direction_y):
             self.next_direction = new_direction
 
     def move(self):
