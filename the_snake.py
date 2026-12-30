@@ -50,16 +50,18 @@ class GameObject:
         Args:
             screen (pygame.Surface): Поверхность для отрисовки.
         """
-        pass
+        raise NotImplementedError('Метод draw должен быть переопределён в наследнике')
 
 
 class Snake(GameObject):
-    def __init__(self, body_color=SNAKE_COLOR):
-        super().__init__(body_color)
-        self.length = 1
-        self.positions = [(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)]
-        self.direction = RIGHT
-        self.next_direction = None
+   def __init__(self, body_color=SNAKE_COLOR):
+    """Инициализирует змейку.
+
+    Args:
+        body_color: Цвет змейки.
+    """
+    super().__init__(body_color)
+    self.reset()
 
     def get_head_position(self):
         """Возвращает координаты головы змейки.
@@ -78,10 +80,10 @@ class Snake(GameObject):
         Args:
             new_direction: Новое направление (вектор смещения).
         """
-        dx, dy = new_direction
-        cur_dx, cur_dy = self.direction
+        direction x, direction y = new_direction
+        cur_direction x, cur_direction y = self.direction
         # Разворот на 180 градусов запрещён — змейка не врезается в себя задом
-        if (dx, dy) != (-cur_dx, -cur_dy):
+        if (direction x, direction y) != (-cur_direction x, -cur_direction y):
             self.next_direction = new_direction
 
     def move(self):
@@ -118,8 +120,8 @@ class Snake(GameObject):
 
     def reset(self):
         """Сбрасывает змейку в начальное состояние."""
-        self.positions = [(320, 240)]
-        self.direction = (1, 0)
+        self.positions = [(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)]
+        self.direction = RIGHT
         self.next_direction = None
         self.length = 1
         self.last = None
